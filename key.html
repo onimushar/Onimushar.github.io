@@ -863,11 +863,11 @@
        DAILY VPN KEYS CONFIGURATION (Updated)
     ====================================================== */
     const vpnKeys = [
-      "ss://YWVzLTI1Ni1nY206MTIzNDU2@8.216.17.86:6666#%F0%9F%87%AF%F0%9F%87%B5%20Tokyo",
-      "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@151.247.44.18:19999#%F0%9F%87%AD%F0%9F%87%B0%20Hong%20Kong",
-      "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@87.229.48.9:19999#%F0%9F%87%AE%F0%9F%87%A9%20Indonesia",
-      "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@158.173.142.209:19999#%F0%9F%87%B8%F0%9F%87%AC%20Singapore",
-      "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@158.173.247.130:19999#%F0%9F%87%B9%F0%9F%87%AD%20Thailand"
+      "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@158.173.142.209:19999#%F0%9F%87%B8%F0%9F%87%AC%20Singapore%20Onimusha",
+      "ss://YWVzLTI1Ni1nY206MTIzNDU2@8.216.8.176:5555#%F0%9F%87%AF%F0%9F%87%B5%20Japan%20Onimusha",
+      "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@151.247.44.9:19999#%F0%9F%87%AD%F0%9F%87%B0%20Hong%20Kong%20Onimusha",
+      "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@87.229.48.9:19999#%F0%9F%87%AE%F0%9F%87%A9%20%20Indonesia%20Onimusha",
+      "ss://YWVzLTI1Ni1nY206aXR6dnBuQDMyMQ@40.160.86.43:8388#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20Onimusha"
     ];
 
     // Render Keys to DOM
@@ -978,22 +978,33 @@
     }
 
     /* ======================================================
-       POP-UP MODAL FUNCTIONS (Every 8 Seconds)
+       POP-UP MODAL FUNCTIONS (Shown Once Per Session)
     ====================================================== */
+    const AD_SESSION_KEY = 'onimusha_ad_shown';
+
     function openModal() {
       document.getElementById('adModal').classList.add('active');
+      try {
+        sessionStorage.setItem(AD_SESSION_KEY, '1');
+      } catch (e) {}
     }
 
     function closeModal() {
       document.getElementById('adModal').classList.remove('active');
+      try {
+        sessionStorage.setItem(AD_SESSION_KEY, '1');
+      } catch (e) {}
     }
 
     window.addEventListener('load', () => {
-      setTimeout(openModal, 1000);
+      let alreadyShown = false;
+      try {
+        alreadyShown = sessionStorage.getItem(AD_SESSION_KEY) === '1';
+      } catch (e) {}
 
-      setInterval(() => {
-        openModal();
-      }, 8000);
+      if (!alreadyShown) {
+        setTimeout(openModal, 1000);
+      }
     });
 
     document.getElementById('adModal').addEventListener('click', (e) => {
